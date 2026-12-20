@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KetikWawasan – Typing Test Sambil Belajar</title>
+<meta name="claude:search" content="Typing test dua bahasa (Indonesia dan Inggris) dengan materi edukasi: sains, sejarah, kimia, biologi, pengembangan diri, ekonomi. Ada profil login Google/Facebook (mode demo), skor WPM, akurasi, dan riwayat. Mirip Monkeytype atau 10FastFingers.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1c2033;--mu:#6b7190;--ac:#4f46e5;--ok:#16a34a;--er:#dc2626;--bd:#e2e5f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10121c;--card:#1a1d2e;--tx:#e8eaf6;--mu:#8e94b5;--ac:#818cf8;--ok:#4ade80;--er:#f87171;--bd:#2c3050}}
+:root[data-theme="dark"]{--bg:#10121c;--card:#1a1d2e;--tx:#e8eaf6;--mu:#8e94b5;--ac:#818cf8;--ok:#4ade80;--er:#f87171;--bd:#2c3050}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.w{max-width:1120px;margin:0 auto;padding:clamp(12px,3vw,32px)}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{font-size:clamp(1.3rem,2.2vw,1.9rem);margin:0}h1 span{color:var(--ac)}
+.r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px}
+button:hover{border-color:var(--ac)}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;margin-bottom:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:flex;gap:24px;margin-bottom:12px;color:var(--mu)}
+.stats b{display:block;font-size:1.6rem;color:var(--tx)}
+#txt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(1.05rem,.9rem + .7vw,1.5rem);line-height:1.9;word-break:break-word;cursor:text;min-height:120px}
+#txt span{border-bottom:2px solid transparent}
+.c{color:var(--ok)}.w2{color:var(--er);background:color-mix(in srgb,var(--er) 18%,transparent)}.cur{border-bottom-color:var(--ac)!important;background:color-mix(in srgb,var(--ac) 20%,transparent)}
+#inp{position:absolute;opacity:0;pointer-events:none;left:-999px}
+.bar{height:6px;background:var(--bd);border-radius:6px;margin:10px 0}.bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:6px;transition:width .1s}
+.hint{color:var(--mu);font-size:.9rem}
+#res{display:none}
+.fact{border-left:4px solid var(--ac);padding:8px 14px;background:var(--bg);border-radius:8px;margin:12px 0}
+.big{display:flex;gap:28px;flex-wrap:wrap;margin:8px 0}.big b{font-size:2.2rem;display:block;color:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--bd)}
+.ov{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov.s{display:flex}.md{background:var(--card);border-radius:16px;padding:24px;max-width:380px;width:100%}
+.md button{display:block;width:100%;margin:8px 0}
+.md input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.g{background:#fff;color:#222;border-color:#ccc}.f{background:#1877f2;color:#fff;border-color:#1877f2}
+button{touch-action:manipulation}
+.stats b{font-size:clamp(1.3rem,3vw,1.9rem)}
+/* Laptop / desktop: dua kolom */
+@media (min-width:1024px){
+ .w{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 20px;align-items:start}
+ header,.w>.card:nth-of-type(1),.w>.hint{grid-column:1/-1}
+ #test,#res{grid-column:1}
+ #hc{grid-column:2;grid-row:3;position:sticky;top:16px}
+ .card{padding:28px}
+ #txt{min-height:160px}
+}
+/* iPad / tablet: satu kolom, elemen lebih besar */
+@media (min-width:600px) and (max-width:1023px){
+ .card{padding:24px}
+ button{padding:10px 18px}
+ #txt{min-height:150px}
+ .stats{gap:36px}
+}
+/* Handphone */
+@media (max-width:599px){
+ header{flex-direction:column;align-items:stretch;gap:10px}
+ header .r{justify-content:space-between}
+ .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+ .chips button{flex:0 0 auto;white-space:nowrap}
+ .card{padding:14px;border-radius:14px;margin-bottom:12px}
+ .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:.8rem}
+ .stats b{font-size:1.35rem}
+ #txt{line-height:1.8;min-height:130px}
+ button{min-height:44px}
+ #test .r{display:grid;grid-template-columns:1fr 1fr}
+ .big{gap:16px}.big b{font-size:1.7rem}
+ #res .on{width:100%}
+ .ov{align-items:flex-end;padding:0}
+ .md{max-width:none;border-radius:18px 18px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+ <h1>Ketik<span>Wawasan</span></h1>
+ <div class="r">
+  <button id="bID" onclick="setL('id')">🇮🇩 ID</button><button id="bEN" onclick="setL('en')">🇬🇧 EN</button>
+  <button id="usr" onclick="usrClick()"></button>
+ </div>
+</header>
+
+<div class="card"><div class="chips" id="cats"></div></div>
+
+<div class="card" id="test" onclick="inp.focus()">
+ <div class="stats"><div><b id="sw">0</b>WPM</div><div><b id="sa">100%</b><span id="lA"></span></div><div><b id="st">0s</b><span id="lT"></span></div></div>
+ <div class="bar"><i id="pb"></i></div>
+ <div id="txt"></div>
+ <textarea id="inp" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+ <p class="hint" id="hint"></p>
+ <div class="r"><button onclick="nextP()" id="bN"></button><button onclick="load()" id="bR"></button></div>
+</div>
+
+<div class="card" id="res">
+ <h2 id="rT" style="margin-top:0"></h2>
+ <div class="big"><div><b id="rw"></b>WPM</div><div><b id="ra"></b><span id="rA"></span></div><div><b id="rt"></b><span id="rD"></span></div></div>
+ <div class="fact" id="fact"></div>
+ <button class="on" onclick="nextP()" id="bN2"></button>
+</div>
+
+<div class="card" id="hc"><h3 style="margin-top:0" id="hT"></h3><div id="hist"></div></div>
+<p class="hint" id="foot"></p>
+</div>
+
+<div class="ov" id="ov"><div class="md">
+ <h3 style="margin-top:0" id="mT"></h3>
+ <input id="nm" maxlength="30">
+ <button class="g" onclick="login('Google')">G &nbsp;<span id="mG"></span></button>
+ <button class="f" onclick="login('Facebook')">f &nbsp;<span id="mF"></span></button>
+ <p class="hint" id="mD"></p>
+ <button onclick="ov.classList.remove('s')" id="mC"></button>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const CATS={sains:["🔭","Sains Alam","Natural Science"],sejarah:["🏛️","Sejarah","History"],kimia:["⚗️","Kimia","Chemistry"],biologi:["🧬","Biologi","Biology"],diri:["🌱","Self Development","Self Development"],ekonomi:["📈","Ekonomi","Economics"]};
+const D={
+id:{
+sains:["Cahaya matahari membutuhkan waktu sekitar delapan menit untuk sampai ke Bumi. Kecepatan cahaya adalah sekitar tiga ratus ribu kilometer per detik, sehingga Matahari yang kita lihat sebenarnya adalah Matahari delapan menit yang lalu.","Gravitasi adalah gaya tarik yang dimiliki setiap benda bermassa. Bulan menarik air laut di Bumi sehingga terjadi pasang surut yang teratur setiap hari."],
+sejarah:["Indonesia memproklamasikan kemerdekaannya pada tanggal tujuh belas Agustus tahun seribu sembilan ratus empat puluh lima. Teks proklamasi dibacakan oleh Soekarno didampingi Mohammad Hatta di Jakarta.","Candi Borobudur dibangun pada masa Dinasti Syailendra sekitar abad kedelapan hingga kesembilan. Candi Buddha terbesar di dunia ini memiliki ribuan panel relief yang menceritakan ajaran dan kehidupan."],
+kimia:["Air terdiri dari dua atom hidrogen dan satu atom oksigen yang berikatan secara kovalen. Rumus kimianya adalah H2O, dan air murni membeku pada suhu nol derajat Celsius.","Tabel periodik menyusun unsur kimia berdasarkan nomor atom. Dmitri Mendeleev menyusun versi awalnya pada tahun 1869 dan berhasil memprediksi unsur yang belum ditemukan."],
+biologi:["Mitokondria sering disebut pembangkit tenaga sel karena menghasilkan energi dalam bentuk ATP. Organel ini memiliki DNA sendiri yang diwariskan dari pihak ibu.","Fotosintesis adalah proses ketika tumbuhan mengubah cahaya matahari, air, dan karbon dioksida menjadi glukosa dan oksigen. Proses ini berlangsung di dalam kloroplas."],
+diri:["Kebiasaan kecil yang dilakukan secara konsisten akan memberikan hasil besar dalam jangka panjang. Memperbaiki diri satu persen setiap hari membuat kita jauh berkembang dalam setahun.","Pola pikir bertumbuh meyakini bahwa kemampuan dapat dikembangkan melalui usaha dan belajar. Kegagalan dipandang sebagai umpan balik, bukan akhir dari segalanya."],
+ekonomi:["Inflasi adalah kenaikan harga barang dan jasa secara umum dalam jangka waktu tertentu. Ketika inflasi tinggi, nilai uang menurun sehingga daya beli masyarakat ikut berkurang.","Hukum permintaan menyatakan bahwa jika harga suatu barang naik, jumlah yang diminta cenderung turun. Sebaliknya, ketika harga turun, pembeli biasanya membeli lebih banyak."]},
+en:{
+sains:["Sunlight takes about eight minutes to reach Earth. Light travels at roughly three hundred thousand kilometers per second, so the Sun we see is actually the Sun as it was eight minutes ago.","Gravity is the pulling force that every object with mass has. The Moon pulls on the oceans of Earth, which creates regular tides every single day."],
+sejarah:["Indonesia proclaimed its independence on the seventeenth of August in nineteen forty five. The proclamation text was read by Sukarno, accompanied by Mohammad Hatta, in Jakarta.","Borobudur was built under the Sailendra dynasty around the eighth and ninth centuries. The largest Buddhist temple in the world has thousands of relief panels depicting teachings and daily life."],
+kimia:["Water consists of two hydrogen atoms and one oxygen atom joined by covalent bonds. Its chemical formula is H2O, and pure water freezes at zero degrees Celsius.","The periodic table arranges chemical elements by atomic number. Dmitri Mendeleev created an early version in 1869 and successfully predicted elements that had not yet been discovered."],
+biologi:["Mitochondria are often called the powerhouse of the cell because they produce energy in the form of ATP. This organelle has its own DNA, which is inherited from the mother.","Photosynthesis is the process in which plants turn sunlight, water, and carbon dioxide into glucose and oxygen. This process takes place inside the chloroplasts."],
+diri:["Small habits done consistently produce big results in the long run. Improving yourself by just one percent every day makes you grow enormously over a year.","A growth mindset is the belief that abilities can be developed through effort and learning. Failure is seen as feedback rather than as the end of everything."],
+ekonomi:["Inflation is a general rise in the prices of goods and services over a period of time. When inflation is high, the value of money falls, so people's purchasing power declines.","The law of demand states that when the price of a good rises, the quantity demanded tends to fall. Conversely, when the price drops, buyers usually purchase more."]}};
+const FACT={id:{sains:"Tahukah kamu? Cahaya dari bintang yang kita lihat malam ini bisa berasal dari ribuan tahun lalu.",sejarah:"Tahukah kamu? Pengetahuan sejarah membantu kita memahami akar budaya dan identitas bangsa.",kimia:"Tahukah kamu? Hampir semua benda di sekitarmu tersusun dari sekitar seratus delapan belas unsur yang dikenal.",biologi:"Tahukah kamu? Tubuh manusia terdiri dari puluhan triliun sel yang bekerja sama.",diri:"Tahukah kamu? Konsistensi sering lebih penting daripada intensitas dalam membangun kebiasaan.",ekonomi:"Tahukah kamu? Memahami inflasi dan harga membantu kita mengambil keputusan keuangan lebih bijak."},
+en:{sains:"Did you know? Light from stars you see tonight may have left them thousands of years ago.",sejarah:"Did you know? Studying history helps us understand the roots of culture and identity.",kimia:"Did you know? Nearly everything around you is built from the 118 known elements.",biologi:"Did you know? The human body is made of tens of trillions of cells working together.",diri:"Did you know? Consistency often matters more than intensity when building habits.",ekonomi:"Did you know? Understanding inflation and prices helps you make wiser money decisions."}};
+const T={id:{u:"Masuk",lA:"akurasi",lT:"waktu",hint:"Klik area teks lalu mulai mengetik. Tekan Esc untuk mengulang.",nx:"Teks berikutnya →",rs:"Ulangi",rT:"Selesai! 🎉",hT:"Riwayat & skor terbaik",none:"Belum ada riwayat. Selesaikan satu tes!",mT:"Masuk ke KetikWawasan",nm:"Nama kamu",mG:"Lanjut dengan Google",mF:"Lanjut dengan Facebook",mD:"Mode demo: login disimpan lokal di browser ini. Untuk login Google/Facebook sungguhan, hubungkan Client ID/App ID di server sendiri.",mC:"Tutup",out:"Keluar",foot:"Materi edukasi singkat · tersedia Bahasa Indonesia & English",cols:["Waktu","Kategori","WPM","Akurasi"],best:"Terbaik",guest:"Tamu"},
+en:{u:"Sign in",lA:"accuracy",lT:"time",hint:"Click the text area and start typing. Press Esc to restart.",nx:"Next text →",rs:"Restart",rT:"Done! 🎉",hT:"History & best score",none:"No history yet. Finish a test!",mT:"Sign in to KetikWawasan",nm:"Your name",mG:"Continue with Google",mF:"Continue with Facebook",mD:"Demo mode: login is stored locally in this browser. For real Google/Facebook login, connect your Client ID/App ID on your own server.",mC:"Close",out:"Sign out",foot:"Short educational texts · Bahasa Indonesia & English",cols:["Time","Category","WPM","Accuracy"],best:"Best",guest:"Guest"}};
+let L="id",cat="sains",pi=0,txt="",t0=0,tm=null,done=false,user=null;
+const inp=$("inp"),ov=$("ov");
+const sg=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const ss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function setL(l){L=l;ss("kw_l",l);document.documentElement.lang=l;pi=0;ui();load()}
+function ui(){const t=T[L];$("bID").classList.toggle("on",L=="id");$("bEN").classList.toggle("on",L=="en");
+ $("cats").innerHTML=Object.keys(CATS).map(k=>`<button class="${k==cat?"on":""}" onclick="setC('${k}')">${CATS[k][0]} ${CATS[k][L=="id"?1:2]}</button>`).join("");
+ $("usr").textContent=user?"👤 "+user.name+" ("+user.via+") ✕":"🔑 "+t.u;
+ $("lA").textContent=t.lA;$("lT").textContent=t.lT;$("hint").textContent=t.hint;$("bN").textContent=t.nx;$("bN2").textContent=t.nx;$("bR").textContent=t.rs;
+ $("hT").textContent=t.hT;$("mT").textContent=t.mT;$("nm").placeholder=t.nm;$("mG").textContent=t.mG;$("mF").textContent=t.mF;$("mD").textContent=t.mD;$("mC").textContent=t.mC;$("foot").textContent=t.foot;hist()}
+function setC(c){cat=c;pi=0;ui();load()}
+function nextP(){pi=(pi+1)%D[L][cat].length;load()}
+function load(){clearInterval(tm);txt=D[L][cat][pi];t0=0;done=false;inp.value="";$("res").style.display="none";$("test").style.display="";render();stats(0,0);inp.focus()}
+function render(){const v=inp.value;let h="";for(let i=0;i<txt.length;i++){const ch=txt[i]==" "?"&nbsp;":txt[i].replace("&","&amp;").replace("<","&lt;");
+ let c=i<v.length?(v[i]==txt[i]?"c":"w2"):(i==v.length?"cur":"");h+=`<span class="${c}">${ch}</span>`}$("txt").innerHTML=h;$("pb").style.width=(v.length/txt.length*100)+"%"}
+function calc(){const v=inp.value;let ok=0;for(let i=0;i<v.length;i++)if(v[i]==txt[i])ok++;const s=t0?(Date.now()-t0)/1000:0;
+ return{w:s>0?Math.round(ok/5/(s/60)):0,a:v.length?Math.round(ok/v.length*100):100,s}}
+function stats(){const r=calc();$("sw").textContent=r.w;$("sa").textContent=r.a+"%";$("st").textContent=Math.floor(r.s)+"s"}
+inp.addEventListener("input",()=>{if(done)return;if(!t0){t0=Date.now();tm=setInterval(stats,250)}
+ if(inp.value.length>txt.length)inp.value=inp.value.slice(0,txt.length);render();stats();if(inp.value.length>=txt.length)finish()});
+inp.addEventListener("keydown",e=>{if(e.key=="Escape"){e.preventDefault();load()}});
+inp.addEventListener("paste",e=>e.preventDefault());
+function finish(){done=true;clearInterval(tm);const r=calc(),t=T[L];
+ $("rT").textContent=t.rT;$("rw").textContent=r.w;$("ra").textContent=r.a+"%";$("rt").textContent=r.s.toFixed(1)+"s";$("rA").textContent=t.lA;$("rD").textContent=t.lT;
+ $("fact").textContent=FACT[L][cat];$("test").style.display="none";$("res").style.display="block";
+ const h=sg(hk(),[]);h.unshift({d:new Date().toLocaleString(L=="id"?"id-ID":"en-GB",{dateStyle:"short",timeStyle:"short"}),c:CATS[cat][L=="id"?1:2],w:r.w,a:r.a});ss(hk(),h.slice(0,30));hist()}
+const hk=()=>"kw_h_"+(user?user.via+"_"+user.name:"guest");
+function hist(){const h=sg(hk(),[]),t=T[L];if(!h.length){$("hist").innerHTML=`<p class="hint">${t.none}</p>`;return}
+ const b=Math.max(...h.map(x=>x.w));$("hist").innerHTML=`<p><b>${t.best}: ${b} WPM</b></p><div style="overflow-x:auto"><table><tr>${t.cols.map(c=>"<th>"+c+"</th>").join("")}</tr>${h.slice(0,8).map(x=>`<tr><td>${x.d}</td><td>${x.c}</td><td>${x.w}</td><td>${x.a}%</td></tr>`).join("")}</table></div>`}
+function usrClick(){if(user){user=null;ss("kw_u",null);ui()}else{ov.classList.add("s");$("nm").focus()}}
+function login(via){const n=$("nm").value.trim()||T[L].guest;user={name:n,via};ss("kw_u",user);ov.classList.remove("s");ui()}
+(function(){L=sg("kw_l","id");user=sg("kw_u",null);document.documentElement.lang=L;ui();load()})();
+</script>
+</body>
+</html>
